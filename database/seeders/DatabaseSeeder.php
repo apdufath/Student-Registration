@@ -13,13 +13,6 @@ class DatabaseSeeder extends Seeder
         StudentFactory::resetSequence();
 
         User::factory()->create([
-            'name' => 'System Administrator',
-            'email' => 'admin@studentreg.test',
-            'password' => 'password',
-            'role' => User::ROLE_ADMIN,
-        ]);
-
-        User::factory()->create([
             'name' => 'Abdifatah',
             'email' => 'abdifatah@gmail.com',
             'password' => 'abdi@1234',
@@ -27,13 +20,11 @@ class DatabaseSeeder extends Seeder
         ]);
 
         User::factory()->create([
-            'name' => 'Guest User',
-            'email' => 'guest@studentreg.test',
-            'password' => 'password',
+            'name' => 'Nuur',
+            'email' => 'nuur@gmail.com',
+            'password' => 'nuur@123',
             'role' => User::ROLE_GUEST,
         ]);
-
-        User::factory(3)->create(['role' => User::ROLE_GUEST]);
 
         $this->call(StudentSeeder::class);
     }

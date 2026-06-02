@@ -5,12 +5,13 @@ A modern web application for managing university student records, built for Soma
 ## Features
 
 - **Authentication** — Login, registration, remember me, secure sessions
-- **Role-based access** — Admin (full control) and Guest (view & search only)
+- **Role-based access** — Admin (full control) and Normal User (view & search)
 - **Student management** — CRUD, soft deletes, photo uploads, real-time search, sort, pagination
 - **User management** — Admin can create, edit, delete users and assign roles
 - **Dashboard** — Statistics and recent activity widgets
 - **Profile** — Update name, email, avatar, and password
 - **Settings** — Light / dark theme (saved per user)
+- **AI Assistant** — Chatbot with access to student and attendance data
 - **UI** — Responsive liquid glass design, collapsible sidebar, toast notifications, confirmation modals
 
 ## Tech Stack
@@ -60,30 +61,51 @@ Or use the combined dev script:
 composer run dev
 ```
 
-## Default Accounts
+## Default Users
 
-After seeding, you can sign in with these accounts:
+After running `php artisan migrate --seed`, the system includes exactly **two** accounts:
 
-### Administrators
+| Name | Email | Password | Role |
+|------|-------|----------|------|
+| Abdifatah | abdifatah@gmail.com | abdi@1234 | Admin |
+| Nuur | nuur@gmail.com | nuur@123 | Normal User |
 
-| Name      | Email                 | Password   |
-|-----------|-----------------------|------------|
-| Abdifatah | abdifatah@gmail.com   | abdi@1234  |
-| System    | admin@studentreg.test | password   |
+Use these credentials on the login page to access the application.
 
-**Admin permissions:** Dashboard, student CRUD, user management, statistics.
+### Admin (Abdifatah)
 
-### Guest users
+Administrators have full access to the system:
 
-| Name  | Email                 | Password   |
-|-------|-----------------------|------------|
-| Guest | guest@studentreg.test | password   |
+- Dashboard with statistics and recent activity
+- Student management — create, edit, delete, search, and view profiles
+- User management — create, edit, and delete users; assign roles
+- Attendance — take attendance and view all records
+- AI Assistant — chat with system-aware help
+- Profile and settings — update account details and theme
 
-Additional demo guest accounts are created by the factory seeder.
+Admins use the **sidebar layout** with full navigation.
 
-**Guest permissions:** View and search students only (no create, edit, delete, or user management).
+### Normal User (Nuur)
 
-> New users who register through the app are assigned the **guest** role by default.
+Normal users have read-focused access (stored internally as the `guest` role):
+
+- Dashboard with statistics
+- Students — view, search, and open student profiles (no create, edit, or delete)
+- Attendance — view records only (cannot take attendance)
+- AI Assistant — chat with system-aware help
+- Profile and settings — update account details and theme
+
+Normal users use the **top navigation layout** without admin-only menu items.
+
+### Additional users
+
+Admins can create more users from **Users** in the sidebar. New accounts registered through the public registration page are assigned the **Normal User** role by default.
+
+To reset the database and restore only these default users:
+
+```bash
+php artisan migrate:fresh --seed
+```
 
 ## Sample Student Data
 
@@ -94,12 +116,6 @@ The database is seeded with **10 Somaliland students** from `database/data/Somal
 - **Emails:** `@hargeisa.edu.sl` (derived from student names)
 
 Example records include Mohamed Abdi Hassan, Ayaan Ibrahim Ali, Khadija Mohamed Omar, and others.
-
-To reset the database and reseed:
-
-```bash
-php artisan migrate:fresh --seed
-```
 
 ## Project Structure
 
@@ -124,7 +140,7 @@ routes/web.php          # Application routes
 
 | Command | Description |
 |---------|-------------|
-| `php artisan migrate:fresh --seed` | Reset DB and seed all data |
+| `php artisan migrate:fresh --seed` | Reset DB; seeds default users and sample students |
 | `php artisan db:seed --class=StudentSeeder` | Seed students only |
 | `php artisan storage:link` | Enable public file uploads |
 | `npm run build` | Compile production assets |
