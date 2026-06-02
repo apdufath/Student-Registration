@@ -66,19 +66,18 @@ After seeding, you can sign in with these accounts:
 
 ### Administrators
 
-| Name   | Email                 | Password   |
-|--------|-----------------------|------------|
-| Hanna  | hanna@gmail.com       | hanna@123  |
-| System | admin@studentreg.test | password   |
+| Name      | Email                 | Password   |
+|-----------|-----------------------|------------|
+| Abdifatah | abdifatah@gmail.com   | abdi@1234  |
+| System    | admin@studentreg.test | password   |
 
 **Admin permissions:** Dashboard, student CRUD, user management, statistics.
 
 ### Guest users
 
-| Name      | Email                  | Password   |
-|-----------|------------------------|------------|
-| Abdifatah | abdifatah@gmail.com    | abdi@1234  |
-| Guest     | guest@studentreg.test  | password   |
+| Name  | Email                 | Password   |
+|-------|-----------------------|------------|
+| Guest | guest@studentreg.test | password   |
 
 Additional demo guest accounts are created by the factory seeder.
 

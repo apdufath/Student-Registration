@@ -84,6 +84,18 @@ class StudentController extends Controller
         return view('students.create');
     }
 
+    public function show(Student $student): View
+    {
+        $this->authorize('view', $student);
+
+        $attendances = $student->attendances()
+            ->with('recordedBy')
+            ->latest('date')
+            ->paginate(10, pageName: 'attendance_page');
+
+        return view('students.show', compact('student', 'attendances'));
+    }
+
     public function store(StoreStudentRequest $request): RedirectResponse
     {
         $data = collect($request->safe()->except('photo'))->all();

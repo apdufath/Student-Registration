@@ -60,12 +60,167 @@
         @apply border-white/10 bg-white/5;
     }
 
+    /* Themed Glass Cards */
+    .glass-card-blue {
+        @apply rounded-2xl p-6 shadow-xl backdrop-blur-xl transition-all duration-300 border border-blue-200/50 bg-gradient-to-br from-blue-50/70 to-sky-100/40 hover:-translate-y-1 hover:shadow-2xl hover:shadow-blue-500/15;
+    }
+    html.dark .glass-card-blue {
+        @apply border-blue-500/20 from-blue-950/25 to-sky-900/15;
+    }
+    .glass-card-blue .card-title {
+        @apply text-sm font-semibold text-blue-800;
+    }
+    html.dark .glass-card-blue .card-title {
+        @apply text-blue-300/90;
+    }
+    .glass-card-blue .card-value {
+        @apply mt-1 text-3xl font-bold text-blue-900;
+    }
+    html.dark .glass-card-blue .card-value {
+        @apply text-blue-100;
+    }
+    .stat-icon-blue {
+        @apply flex h-12 w-12 items-center justify-center rounded-xl bg-blue-600 text-white shadow-lg shadow-blue-600/20 transition-all duration-300 hover:scale-105;
+    }
+    html.dark .stat-icon-blue {
+        @apply bg-blue-500 shadow-blue-500/10;
+    }
+
+    .glass-card-green {
+        @apply rounded-2xl p-6 shadow-xl backdrop-blur-xl transition-all duration-300 border border-green-200/50 bg-gradient-to-br from-green-50/70 to-emerald-100/40 hover:-translate-y-1 hover:shadow-2xl hover:shadow-green-500/15;
+    }
+    html.dark .glass-card-green {
+        @apply border-green-500/20 from-green-950/25 to-emerald-900/15;
+    }
+    .glass-card-green .card-title {
+        @apply text-sm font-semibold text-green-800;
+    }
+    html.dark .glass-card-green .card-title {
+        @apply text-green-300/90;
+    }
+    .glass-card-green .card-value {
+        @apply mt-1 text-3xl font-bold text-green-900;
+    }
+    html.dark .glass-card-green .card-value {
+        @apply text-green-100;
+    }
+    .stat-icon-green {
+        @apply flex h-12 w-12 items-center justify-center rounded-xl bg-green-600 text-white shadow-lg shadow-green-600/20 transition-all duration-300 hover:scale-105;
+    }
+    html.dark .stat-icon-green {
+        @apply bg-green-500 shadow-green-500/10;
+    }
+
+    .glass-card-orange {
+        @apply rounded-2xl p-6 shadow-xl backdrop-blur-xl transition-all duration-300 border border-orange-200/50 bg-gradient-to-br from-orange-50/70 to-amber-100/40 hover:-translate-y-1 hover:shadow-2xl hover:shadow-orange-500/15;
+    }
+    html.dark .glass-card-orange {
+        @apply border-orange-500/20 from-orange-950/25 to-amber-900/15;
+    }
+    .glass-card-orange .card-title {
+        @apply text-sm font-semibold text-orange-800;
+    }
+    html.dark .glass-card-orange .card-title {
+        @apply text-orange-300/90;
+    }
+    .glass-card-orange .card-value {
+        @apply mt-1 text-3xl font-bold text-orange-900;
+    }
+    html.dark .glass-card-orange .card-value {
+        @apply text-orange-100;
+    }
+    .stat-icon-orange {
+        @apply flex h-12 w-12 items-center justify-center rounded-xl bg-orange-600 text-white shadow-lg shadow-orange-600/20 transition-all duration-300 hover:scale-105;
+    }
+    html.dark .stat-icon-orange {
+        @apply bg-orange-500 shadow-orange-500/10;
+    }
+
+    .glass-card-purple {
+        @apply rounded-2xl p-6 shadow-xl backdrop-blur-xl transition-all duration-300 border border-purple-200/50 bg-gradient-to-br from-purple-50/70 to-indigo-100/40 hover:-translate-y-1 hover:shadow-2xl hover:shadow-purple-500/15;
+    }
+    html.dark .glass-card-purple {
+        @apply border-purple-500/20 from-purple-950/25 to-indigo-900/15;
+    }
+    .glass-card-purple .card-title {
+        @apply text-sm font-semibold text-purple-800;
+    }
+    html.dark .glass-card-purple .card-title {
+        @apply text-purple-300/90;
+    }
+    .glass-card-purple .card-value {
+        @apply mt-1 text-3xl font-bold text-purple-900;
+    }
+    html.dark .glass-card-purple .card-value {
+        @apply text-purple-100;
+    }
+    .stat-icon-purple {
+        @apply flex h-12 w-12 items-center justify-center rounded-xl bg-purple-600 text-white shadow-lg shadow-purple-600/20 transition-all duration-300 hover:scale-105;
+    }
+    html.dark .stat-icon-purple {
+        @apply bg-purple-500 shadow-purple-500/10;
+    }
+
     .glass-input {
         @apply w-full rounded-xl border border-white/40 bg-white/30 px-4 py-2.5 text-sm text-gray-900 placeholder:text-gray-600 backdrop-blur-md transition focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/30;
     }
 
     html.dark .glass-input {
         @apply border-white/10 bg-white/5 text-gray-100 placeholder:text-gray-400;
+    }
+
+    .glass-select {
+        @apply relative w-full;
+    }
+
+    .glass-select-trigger[aria-expanded='true'] .glass-select-chevron {
+        @apply rotate-180;
+    }
+
+    .glass-select-chevron {
+        @apply transition-transform duration-200;
+    }
+
+    .glass-select-menu {
+        @apply absolute z-50 mt-2 max-h-60 w-full overflow-auto rounded-xl border border-white/30 bg-white/90 p-1 shadow-xl backdrop-blur-xl;
+    }
+
+    html.dark .glass-select-menu {
+        @apply border-white/10 bg-gray-900/95;
+    }
+
+    .glass-select-option {
+        @apply w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-gray-800 transition;
+    }
+
+    html.dark .glass-select-option {
+        @apply text-gray-100;
+    }
+
+    .glass-select-option:hover,
+    .glass-select-option:focus {
+        @apply bg-brand-primary/15 text-green-800 outline-none;
+    }
+
+    html.dark .glass-select-option:hover,
+    html.dark .glass-select-option:focus {
+        @apply bg-brand-primary/20 text-green-300;
+    }
+
+    .glass-select-option.is-selected {
+        @apply bg-brand-primary/20 text-green-800;
+    }
+
+    html.dark .glass-select-option.is-selected {
+        @apply bg-brand-primary/25 text-green-300;
+    }
+
+    html.dark select.glass-input {
+        color-scheme: dark;
+    }
+
+    html.dark select.glass-input option {
+        @apply bg-gray-900 text-gray-100;
     }
 
     .btn-primary {
@@ -190,6 +345,94 @@
 
     html.dark .badge-guest {
         @apply text-yellow-200;
+    }
+
+    .badge-attendance-present {
+        @apply bg-green-500/20 text-green-800;
+    }
+
+    html.dark .badge-attendance-present {
+        @apply text-green-300;
+    }
+
+    .badge-attendance-absent {
+        @apply bg-red-500/20 text-red-800;
+    }
+
+    html.dark .badge-attendance-absent {
+        @apply text-red-300;
+    }
+
+    .badge-attendance-late {
+        @apply bg-orange-500/20 text-orange-800;
+    }
+
+    html.dark .badge-attendance-late {
+        @apply text-orange-300;
+    }
+
+    .badge-attendance-excused {
+        @apply bg-blue-500/20 text-blue-800;
+    }
+
+    html.dark .badge-attendance-excused {
+        @apply text-blue-300;
+    }
+
+    .attendance-status-option input:checked + .attendance-status-label {
+        @apply ring-2 ring-offset-1;
+    }
+
+    .attendance-status-label {
+        @apply inline-flex cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold transition;
+    }
+
+    .attendance-status-present {
+        @apply bg-green-500/15 text-green-800 hover:bg-green-500/25;
+    }
+
+    html.dark .attendance-status-present {
+        @apply text-green-300;
+    }
+
+    .attendance-status-absent {
+        @apply bg-red-500/15 text-red-800 hover:bg-red-500/25;
+    }
+
+    html.dark .attendance-status-absent {
+        @apply text-red-300;
+    }
+
+    .attendance-status-late {
+        @apply bg-orange-500/15 text-orange-800 hover:bg-orange-500/25;
+    }
+
+    html.dark .attendance-status-late {
+        @apply text-orange-300;
+    }
+
+    .attendance-status-excused {
+        @apply bg-blue-500/15 text-blue-800 hover:bg-blue-500/25;
+    }
+
+    html.dark .attendance-status-excused {
+        @apply text-blue-300;
+    }
+
+    .attendance-status-option input:checked + .attendance-status-present {
+        @apply bg-green-500 text-white ring-green-600;
+    }
+
+    .attendance-status-option input:checked + .attendance-status-absent {
+        @apply bg-red-500 text-white ring-red-600;
+    }
+
+    .attendance-status-option input:checked + .attendance-status-late {
+        @apply bg-orange-500 text-white ring-orange-600;
+    }
+
+    .attendance-status-option input:checked + .attendance-status-excused {
+        @apply bg-blue-500 text-white ring-blue-600;
     }
 
     .gradient-text {
@@ -475,5 +718,202 @@
             radial-gradient(circle at 20% 20%, rgb(34 197 94 / 0.08), transparent 40%),
             radial-gradient(circle at 80% 10%, rgb(250 204 21 / 0.06), transparent 35%),
             radial-gradient(circle at 60% 80%, rgb(34 197 94 / 0.05), transparent 45%);
+    }
+
+    .chat-shell {
+        @apply mx-auto max-w-6xl;
+    }
+
+    .chat-layout {
+        @apply grid gap-4 lg:grid-cols-[280px_1fr] lg:gap-6;
+    }
+
+    .chat-history {
+        @apply flex flex-col overflow-hidden p-4;
+        max-height: calc(100vh - 12rem);
+    }
+
+    @media (max-width: 1023px) {
+        .chat-history {
+            @apply fixed inset-y-0 left-0 z-50 w-72 -translate-x-full shadow-2xl transition-transform duration-300;
+            top: 4rem;
+        }
+
+        .chat-history.is-open {
+            @apply translate-x-0;
+        }
+
+        .chat-history-overlay {
+            @apply fixed inset-0 z-40 bg-black/40;
+            top: 4rem;
+        }
+    }
+
+    .chat-history-header {
+        @apply mb-4 flex items-center justify-between gap-2 border-b border-white/20 pb-4;
+    }
+
+    html.dark .chat-history-header {
+        @apply border-white/10;
+    }
+
+    .chat-conversation-list {
+        @apply flex-1 space-y-1 overflow-y-auto;
+    }
+
+    .chat-conversation-item {
+        @apply flex flex-col gap-0.5 rounded-xl px-3 py-2.5 text-sm text-gray-700 transition hover:bg-white/30;
+    }
+
+    html.dark .chat-conversation-item {
+        @apply text-gray-200 hover:bg-white/10;
+    }
+
+    .chat-conversation-item.is-active {
+        @apply bg-brand-primary/15 font-medium text-green-800;
+    }
+
+    html.dark .chat-conversation-item.is-active {
+        @apply bg-brand-primary/20 text-green-300;
+    }
+
+    .chat-conversation-date {
+        @apply text-xs text-gray-500;
+    }
+
+    .chat-main {
+        @apply flex min-h-[32rem] flex-col overflow-hidden;
+        max-height: calc(100vh - 12rem);
+    }
+
+    .chat-main-header {
+        @apply flex items-center gap-3 border-b border-white/20 px-4 py-4 sm:px-6;
+    }
+
+    html.dark .chat-main-header {
+        @apply border-white/10;
+    }
+
+    .chat-messages {
+        @apply flex-1 space-y-4 overflow-y-auto px-4 py-6 sm:px-6;
+    }
+
+    .chat-message {
+        @apply flex gap-3;
+    }
+
+    .chat-message--user {
+        @apply flex-row-reverse;
+    }
+
+    .chat-message-avatar {
+        @apply shrink-0 pt-1;
+    }
+
+    .chat-bot-avatar {
+        @apply flex h-8 w-8 items-center justify-center rounded-full bg-brand-primary/20 text-brand-primary;
+    }
+
+    .chat-message-body {
+        @apply max-w-[85%] sm:max-w-[75%];
+    }
+
+    .chat-message--user .chat-message-body {
+        @apply flex flex-col items-end;
+    }
+
+    .chat-bubble {
+        @apply rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-sm;
+    }
+
+    .chat-bubble--user {
+        @apply rounded-br-md bg-brand-primary text-white;
+    }
+
+    .chat-bubble--assistant {
+        @apply rounded-bl-md border border-white/30 bg-white/40 text-gray-800 backdrop-blur-md;
+    }
+
+    html.dark .chat-bubble--assistant {
+        @apply border-white/10 bg-white/10 text-gray-100;
+    }
+
+    .chat-message-time {
+        @apply mt-1 block text-xs text-gray-500;
+    }
+
+    .chat-welcome {
+        @apply mx-auto max-w-lg py-8 text-center;
+    }
+
+    .chat-suggestion {
+        @apply rounded-xl border border-white/30 bg-white/20 px-4 py-3 text-left text-sm text-gray-700 transition hover:border-brand-primary/40 hover:bg-brand-primary/10;
+    }
+
+    html.dark .chat-suggestion {
+        @apply border-white/10 bg-white/5 text-gray-200 hover:bg-brand-primary/15;
+    }
+
+    .chat-composer {
+        @apply flex items-end gap-3 border-t border-white/20 p-4 sm:p-6;
+    }
+
+    html.dark .chat-composer {
+        @apply border-white/10;
+    }
+
+    .chat-input {
+        @apply min-h-[44px] max-h-[120px] flex-1;
+    }
+
+    .chat-send {
+        @apply shrink-0 !px-4;
+    }
+
+    .chat-send-label {
+        @apply hidden sm:inline;
+    }
+
+    .chat-error {
+        @apply mx-4 mb-2 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-700 sm:mx-6;
+    }
+
+    html.dark .chat-error {
+        @apply text-red-200;
+    }
+
+    .chat-typing {
+        @apply flex items-center gap-1.5 px-1 py-1;
+    }
+
+    .chat-typing span {
+        @apply h-2 w-2 rounded-full bg-gray-400;
+        animation: chatTyping 1.2s infinite ease-in-out;
+    }
+
+    html.dark .chat-typing span {
+        @apply bg-gray-500;
+    }
+
+    .chat-typing span:nth-child(2) {
+        animation-delay: 0.15s;
+    }
+
+    .chat-typing span:nth-child(3) {
+        animation-delay: 0.3s;
+    }
+
+    @keyframes chatTyping {
+        0%,
+        80%,
+        100% {
+            opacity: 0.35;
+            transform: translateY(0);
+        }
+
+        40% {
+            opacity: 1;
+            transform: translateY(-3px);
+        }
     }
 }

@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\AttendanceController;
+use App\Http\Controllers\ChatController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\DashboardController;
@@ -25,7 +27,11 @@ Route::middleware('auth')->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');
 
     Route::get('students/search', [StudentController::class, 'search'])->name('students.search');
-    Route::resource('students', StudentController::class)->except(['show']);
+    Route::resource('students', StudentController::class);
+
+    Route::get('attendance/take', [AttendanceController::class, 'create'])->name('attendance.create');
+    Route::post('attendance', [AttendanceController::class, 'store'])->name('attendance.store');
+    Route::get('attendance', [AttendanceController::class, 'index'])->name('attendance.index');
 
     Route::middleware('admin')->group(function () {
         Route::resource('users', UserController::class)->except(['show']);
@@ -37,4 +43,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('settings', [SettingsController::class, 'index'])->name('settings.index');
     Route::patch('settings/theme', [SettingsController::class, 'updateTheme'])->name('settings.theme');
+
+    Route::get('assistant', [ChatController::class, 'index'])->name('chat.index');
+    Route::post('assistant/messages', [ChatController::class, 'store'])->name('chat.messages.store');
+    Route::post('assistant/conversations', [ChatController::class, 'createConversation'])->name('chat.conversations.store');
 });

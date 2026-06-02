@@ -45,7 +45,8 @@
                             <td>{{ $student->email }}</td>
                             <td class="hidden sm:table-cell">{{ $student->created_at->format('M d, Y') }}</td>
                             <td>
-                                <div class="flex gap-2">
+                                <div class="flex flex-wrap gap-2">
+                                    <a href="{{ route('students.show', $student) }}" class="btn-ghost !px-2 !py-1">View</a>
                                     @can('update', $student)
                                         <a href="{{ route('students.edit', $student) }}" class="btn-ghost !px-2 !py-1 text-brand-primary">Edit</a>
                                     @endcan
@@ -65,9 +66,6 @@
                                             </div>
                                         </div>
                                     @endcan
-                                    @cannot('update', $student)
-                                        <span class="text-xs text-gray-400">View only</span>
-                                    @endcannot
                                 </div>
                             </td>
                         </tr>

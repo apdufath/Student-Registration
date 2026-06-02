@@ -24,7 +24,8 @@
 <body class="mesh-bg min-h-screen text-gray-800 dark:text-gray-100 {{ $isAdmin ? 'layout-admin' : 'layout-user' }}"
       data-user-theme="{{ auth()->user()->theme }}"
       data-theme-url="{{ route('settings.theme') }}"
-      data-layout="{{ $isAdmin ? 'admin' : 'user' }}">
+      data-layout="{{ $isAdmin ? 'admin' : 'user' }}"
+      data-user-avatar="{{ auth()->user()->avatarUrl() }}">
     <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-3 max-w-sm w-full pointer-events-none"
          @if(session('toast')) data-flash="{{ json_encode(session('toast')) }}" @endif></div>
 

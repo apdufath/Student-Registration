@@ -3,12 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Models\Student;
+use App\Services\AttendanceStatsService;
 use App\Models\User;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    public function __invoke(): View
+    public function __invoke(AttendanceStatsService $attendanceStats): View
     {
         $totalStudents = Student::count();
         $totalUsers = User::count();
@@ -20,6 +21,8 @@ class DashboardController extends Controller
         $recentStudents = Student::latest()->take(5)->get();
         $recentUsers = User::latest()->take(5)->get();
 
+        $attendanceToday = $attendanceStats->forDate(now());
+
         return view('dashboard.index', compact(
             'totalStudents',
             'totalUsers',
@@ -27,6 +30,7 @@ class DashboardController extends Controller
             'recentRegistrations',
             'recentStudents',
             'recentUsers',
+            'attendanceToday',
         ));
     }
 }

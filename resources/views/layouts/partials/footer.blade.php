@@ -13,6 +13,7 @@
             @auth
                 <a href="{{ route('dashboard') }}">Dashboard</a>
                 <a href="{{ route('students.index') }}">Students</a>
+                <a href="{{ route('attendance.index') }}">Attendance</a>
                 <a href="{{ route('profile.edit') }}">Profile</a>
             @else
                 <a href="{{ route('login') }}">Login</a>
