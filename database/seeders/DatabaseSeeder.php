@@ -27,6 +27,13 @@ class DatabaseSeeder extends Seeder
         ]);
 
         User::factory()->create([
+            'name' => 'Abdifatah',
+            'email' => 'abdifatah@gmail.com',
+            'password' => 'abdi@1234',
+            'role' => User::ROLE_GUEST,
+        ]);
+
+        User::factory()->create([
             'name' => 'Guest User',
             'email' => 'guest@studentreg.test',
             'password' => 'password',

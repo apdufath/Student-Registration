@@ -2,9 +2,8 @@
     <section class="flex flex-1 flex-col items-center justify-center px-4 py-16 lg:py-24">
         <div class="mx-auto max-w-4xl text-center">
             <span class="inline-flex rounded-full border border-brand-primary/30 bg-brand-primary/10 px-4 py-1 text-sm font-medium text-brand-primary">Premium Education Management</span>
-            <h1 class="mt-6 text-4xl font-bold tracking-tight sm:text-6xl">
-                <span class="gradient-text">Student Registration</span><br>
-                <span class="text-gray-900 dark:text-white">Management System</span>
+            <h1 class="mt-6 text-4xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-6xl">
+                <span class="gradient-text">Student Registration</span><br>Management System
             </h1>
             <p class="mx-auto mt-6 max-w-2xl text-lg text-gray-600 dark:text-gray-300">
                 A modern, secure platform to register, search, and manage student records with role-based access and a beautiful liquid glass interface.
