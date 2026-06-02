@@ -40,11 +40,11 @@
                     </button>
                     <div class="min-w-0 flex-1">
                         <h2 id="chat-active-title" class="truncate text-base font-semibold text-gray-900 dark:text-white">{{ $activeConversation->title }}</h2>
-                        <p class="text-xs text-gray-500">Ask about students, attendance, registration, and system help</p>
+                        <p class="text-xs text-gray-500">Powered by Google Gemini — ask about students, attendance, and system help</p>
                     </div>
                     <div class="hidden sm:flex items-center gap-2 rounded-xl bg-brand-primary/10 px-3 py-1.5 text-xs font-medium text-brand-primary">
                         <span class="h-2 w-2 rounded-full bg-brand-primary animate-pulse"></span>
-                        Online
+                        {{ filled(config('services.gemini.key')) ? 'Gemini' : 'Local mode' }}
                     </div>
                 </div>
 

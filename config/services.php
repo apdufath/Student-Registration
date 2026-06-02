@@ -35,11 +35,13 @@ return [
         ],
     ],
 
-    'openai' => [
-        'key' => env('OPENAI_API_KEY'),
-        'model' => env('OPENAI_MODEL', 'gpt-4o-mini'),
-        'url' => env('OPENAI_API_URL', 'https://api.openai.com/v1'),
-        'timeout' => env('OPENAI_TIMEOUT', 30),
+    'gemini' => [
+        'key' => env('GEMINI_API_KEY'),
+        'model' => env('GEMINI_MODEL', 'gemini-2.5-flash'),
+        'url' => env('GEMINI_API_URL', 'https://generativelanguage.googleapis.com/v1beta'),
+        'timeout' => env('GEMINI_TIMEOUT', 30),
+        'temperature' => env('GEMINI_TEMPERATURE', 0.4),
+        'max_output_tokens' => env('GEMINI_MAX_OUTPUT_TOKENS', 800),
     ],
 
 ];

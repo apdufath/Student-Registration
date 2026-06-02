@@ -11,7 +11,7 @@ A modern web application for managing university student records, built for Soma
 - **Dashboard** — Statistics and recent activity widgets
 - **Profile** — Update name, email, avatar, and password
 - **Settings** — Light / dark theme (saved per user)
-- **AI Assistant** — Chatbot with access to student and attendance data
+- **AI Assistant** — Google Gemini–powered chatbot with access to student and attendance data
 - **UI** — Responsive liquid glass design, collapsible sidebar, toast notifications, confirmation modals
 
 ## Tech Stack
@@ -20,6 +20,7 @@ A modern web application for managing university student records, built for Soma
 |-------------|-------------------|
 | Backend     | Laravel 13, PHP 8.3+ |
 | Database    | SQLite            |
+| AI          | Google Gemini API |
 | Frontend    | Blade, Tailwind CSS 4, Vite |
 | JavaScript  | Vanilla JS        |
 
@@ -117,6 +118,74 @@ The database is seeded with **10 Somaliland students** from `database/data/Somal
 
 Example records include Mohamed Abdi Hassan, Ayaan Ibrahim Ali, Khadija Mohamed Omar, and others.
 
+## Google Gemini AI (AI Assistant)
+
+The **AI Assistant** (`/assistant`) is powered by [Google Gemini](https://ai.google.dev/). All API calls run on the server — the API key is never exposed to the browser.
+
+### Setup
+
+1. Create an API key in [Google AI Studio](https://aistudio.google.com/apikey) (project: **Student-project**).
+2. Add the key to your `.env` file:
+
+```env
+GEMINI_API_KEY=your_api_key_here
+GEMINI_MODEL=gemini-2.5-flash
+```
+
+3. Clear the config cache after changing `.env`:
+
+```bash
+php artisan config:clear
+```
+
+### Environment variables
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `GEMINI_API_KEY` | Your Gemini API key (required for AI responses) | — |
+| `GEMINI_MODEL` | Model ID to use | `gemini-2.5-flash` |
+| `GEMINI_API_URL` | Gemini REST API base URL | `https://generativelanguage.googleapis.com/v1beta` |
+| `GEMINI_TIMEOUT` | Request timeout in seconds | `30` |
+| `GEMINI_TEMPERATURE` | Response creativity (0–1) | `0.4` |
+| `GEMINI_MAX_OUTPUT_TOKENS` | Maximum response length | `800` |
+
+### Replacing the API key
+
+1. Open `.env` in the project root.
+2. Update `GEMINI_API_KEY` with the new key from Google AI Studio.
+3. Run `php artisan config:clear`.
+4. Never commit `.env` — it is listed in `.gitignore`.
+
+Copy `.env.example` when setting up a new environment; it contains placeholder values only.
+
+### Fallback behavior
+
+If `GEMINI_API_KEY` is missing or the API is unavailable, the chatbot falls back to a **local assistant** that can still answer questions about students, attendance, and navigation using live system data.
+
+### Using the chatbot
+
+1. Log in as any user (Admin or Normal User).
+2. Open **AI Assistant** from the navigation menu.
+3. Ask questions such as:
+   - “How many students are registered?”
+   - “What is today's attendance?”
+   - “How do I register a new student?”
+   - “Find student Mohamed”
+
+Conversations are saved per user. Use **New chat** to start a fresh conversation.
+
+### Architecture
+
+```
+app/Services/Chatbot/
+  GeminiService.php       # Gemini API client (server-side only)
+  ChatbotService.php      # Orchestrates context + Gemini + fallback
+  ChatContextBuilder.php  # Injects student/attendance system data
+  LocalChatbotResponder.php
+app/Http/Controllers/ChatController.php
+routes/web.php            # /assistant routes (auth required)
+```
+
 ## Project Structure
 
 ```
@@ -153,6 +222,7 @@ routes/web.php          # Application routes
 - Routes are protected with `auth` and `admin` middleware
 - CSRF protection on all forms
 - File uploads restricted to JPG, PNG, WEBP (max 2MB)
+- Gemini API key stored only in `.env` and read via `config/services.php`
 
 ## License
 

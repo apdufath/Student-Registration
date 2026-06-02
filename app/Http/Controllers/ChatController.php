@@ -77,8 +77,12 @@ class ChatController extends Controller
         } catch (Throwable $exception) {
             report($exception);
 
+            $errorMessage = $exception instanceof \RuntimeException && $exception->getMessage() !== ''
+                ? $exception->getMessage()
+                : 'Sorry, I could not generate a response right now. Please check your connection and try again.';
+
             return response()->json([
-                'error' => 'Sorry, I could not generate a response right now. Please check your connection and try again.',
+                'error' => $errorMessage,
             ], 503);
         }
 
