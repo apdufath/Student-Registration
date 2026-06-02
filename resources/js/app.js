@@ -3,6 +3,7 @@ import './bootstrap';
 document.addEventListener('DOMContentLoaded', () => {
     initTheme();
     initSidebar();
+    initUserNavbar();
     initToasts();
     initModals();
     initImagePreviews();
@@ -109,6 +110,62 @@ function initSidebar() {
 
     restoreCollapsed();
     window.addEventListener('resize', restoreCollapsed);
+}
+
+function initUserNavbar() {
+    const toggle = document.getElementById('navbar-toggle');
+    const menu = document.getElementById('navbar-mobile-menu');
+    const overlay = document.getElementById('navbar-overlay');
+
+    if (!toggle || !menu) {
+        return;
+    }
+
+    document.documentElement.classList.remove('sidebar-collapsed');
+
+    const open = () => {
+        menu.classList.remove('hidden');
+        menu.classList.add('open');
+        menu.setAttribute('aria-hidden', 'false');
+        overlay?.classList.remove('hidden');
+        overlay?.classList.add('open');
+        overlay?.setAttribute('aria-hidden', 'false');
+        toggle.setAttribute('aria-expanded', 'true');
+        toggle.setAttribute('aria-label', 'Close menu');
+        document.body.classList.add('overflow-hidden');
+    };
+
+    const close = () => {
+        menu.classList.add('hidden');
+        menu.classList.remove('open');
+        menu.setAttribute('aria-hidden', 'true');
+        overlay?.classList.add('hidden');
+        overlay?.classList.remove('open');
+        overlay?.setAttribute('aria-hidden', 'true');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open menu');
+        document.body.classList.remove('overflow-hidden');
+    };
+
+    toggle.addEventListener('click', () => {
+        if (menu.classList.contains('hidden')) {
+            open();
+        } else {
+            close();
+        }
+    });
+
+    overlay?.addEventListener('click', close);
+
+    menu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', close);
+    });
+
+    window.addEventListener('resize', () => {
+        if (window.matchMedia('(min-width: 1024px)').matches) {
+            close();
+        }
+    });
 }
 
 function initToasts() {

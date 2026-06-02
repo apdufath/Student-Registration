@@ -321,6 +321,111 @@
             padding-left: var(--sidebar-width);
         }
     }
+
+    .main-full-width {
+        @apply min-h-screen w-full;
+        padding-top: 4rem;
+    }
+
+    .user-navbar {
+        @apply fixed top-0 right-0 left-0 z-50 border-b border-white/30 bg-white/15 shadow-xl backdrop-blur-xl;
+    }
+
+    html.dark .user-navbar {
+        @apply border-white/10 bg-white/5;
+    }
+
+    .user-navbar-bar {
+        @apply mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 lg:px-8;
+    }
+
+    .user-navbar-start {
+        @apply flex items-center gap-3;
+    }
+
+    .user-navbar-brand {
+        @apply flex items-center gap-2;
+    }
+
+    .navbar-toggle-btn {
+        @apply inline-flex items-center justify-center rounded-xl p-2 text-gray-800 transition hover:bg-white/30 lg:hidden;
+    }
+
+    html.dark .navbar-toggle-btn {
+        @apply text-gray-300 hover:bg-white/10;
+    }
+
+    .user-navbar-desktop {
+        @apply hidden items-center gap-1 lg:flex;
+    }
+
+    .user-navbar-desktop .nav-link {
+        @apply gap-0 px-3 py-2;
+    }
+
+    .user-navbar-actions {
+        @apply flex shrink-0 items-center gap-2;
+    }
+
+    .user-navbar-mobile {
+        @apply border-t border-white/20 bg-white/10 px-4 py-3 backdrop-blur-xl lg:hidden;
+    }
+
+    html.dark .user-navbar-mobile {
+        @apply bg-white/5;
+    }
+
+    .user-navbar-mobile-nav {
+        @apply flex flex-col gap-1;
+    }
+
+    .user-navbar-mobile.open {
+        @apply block;
+    }
+
+    .navbar-overlay {
+        @apply fixed inset-0 z-40 bg-black/40 lg:hidden;
+    }
+
+    .navbar-overlay.open {
+        @apply block;
+    }
+
+    .site-footer {
+        @apply mx-4 mb-4 mt-8 rounded-2xl border border-white/30 bg-white/15 px-6 py-8 shadow-xl backdrop-blur-xl lg:mx-8;
+    }
+
+    html.dark .site-footer {
+        @apply border-white/10 bg-white/5;
+    }
+
+    .site-footer-inner {
+        @apply mx-auto flex max-w-6xl flex-col gap-8 md:flex-row md:items-start md:justify-between;
+    }
+
+    .site-footer-brand {
+        @apply space-y-2;
+    }
+
+    .site-footer-tagline {
+        @apply text-sm text-gray-700 dark:text-gray-400;
+    }
+
+    .site-footer-nav {
+        @apply flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium;
+    }
+
+    .site-footer-nav a {
+        @apply text-gray-800 transition hover:text-brand-primary dark:text-gray-300 dark:hover:text-green-400;
+    }
+
+    html:not(.dark) .site-footer-nav a {
+        @apply text-gray-800;
+    }
+
+    .site-footer-meta {
+        @apply space-y-1 text-sm text-gray-700 dark:text-gray-400 md:text-right;
+    }
 }
 
 @layer utilities {
